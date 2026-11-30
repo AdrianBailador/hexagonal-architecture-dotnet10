@@ -1,12 +1,12 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/RoomBooking.Adapters.Infrastructure/RoomBooking.Adapters.Infrastructure.csproj" />
-    <Project Path="src/RoomBooking.Adapters.Persistence/RoomBooking.Adapters.Persistence.csproj" />
-    <Project Path="src/RoomBooking.Api/RoomBooking.Api.csproj" />
-    <Project Path="src/RoomBooking.Core/RoomBooking.Core.csproj" />
+    <Project Path="src/HexagonalArchitecture.Adapters.Infrastructure/HexagonalArchitecture.Adapters.Infrastructure.csproj" />
+    <Project Path="src/HexagonalArchitecture.Adapters.Persistence/HexagonalArchitecture.Adapters.Persistence.csproj" />
+    <Project Path="src/HexagonalArchitecture.Api/HexagonalArchitecture.Api.csproj" />
+    <Project Path="src/HexagonalArchitecture.Core/HexagonalArchitecture.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests/RoomBooking.ArchitectureTests/RoomBooking.ArchitectureTests.csproj" />
-    <Project Path="tests/RoomBooking.Core.Tests/RoomBooking.Core.Tests.csproj" />
+    <Project Path="tests/HexagonalArchitecture.ArchitectureTests/HexagonalArchitecture.ArchitectureTests.csproj" />
+    <Project Path="tests/HexagonalArchitecture.Core.Tests/HexagonalArchitecture.Core.Tests.csproj" />
   </Folder>
 </Solution>

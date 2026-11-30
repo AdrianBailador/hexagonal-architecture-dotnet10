@@ -7,18 +7,18 @@ Companion repository for [Lesson 2 of Software Architecture Fundamentals](https:
 ## The shape
 
 ```
-RoomBooking.Core                     <- the hexagon: domain + ports + use cases
+HexagonalArchitecture.Core                     <- the hexagon: domain + ports + use cases
   Domain/                            Booking, TimeRange, domain exceptions
   Ports/Inbound/                     IBookRoomUseCase (what the app offers)
   Ports/Outbound/                    IBookingRepository, IClock, IBookingNotifier (what the app needs)
   UseCases/                          BookRoomInteractor (orchestrates, depends only on ports)
 
-RoomBooking.Adapters.Persistence     <- driven adapter: EF Core (InMemory provider)
-RoomBooking.Adapters.Infrastructure  <- driven adapter: system clock + console notifier
-RoomBooking.Api                      <- driving adapter: minimal API
+HexagonalArchitecture.Adapters.Persistence     <- driven adapter: EF Core (InMemory provider)
+HexagonalArchitecture.Adapters.Infrastructure  <- driven adapter: system clock + console notifier
+HexagonalArchitecture.Api                      <- driving adapter: minimal API
 ```
 
-`RoomBooking.Core` has no reference to EF Core, ASP.NET Core, or either adapter project. It only knows its own ports. Swap `RoomBooking.Adapters.Persistence` for a SQL Server or Postgres implementation and nothing in `Core` changes — that's the whole point of the pattern, and it's enforced by a test, not just a README claim.
+`HexagonalArchitecture.Core` has no reference to EF Core, ASP.NET Core, or either adapter project. It only knows its own ports. Swap `HexagonalArchitecture.Adapters.Persistence` for a SQL Server or Postgres implementation and nothing in `Core` changes — that's the whole point of the pattern, and it's enforced by a test, not just a README claim.
 
 ## The rule
 
@@ -29,7 +29,7 @@ Back-to-back bookings (one ending exactly when the next starts) are explicitly a
 ## Running it
 
 ```bash
-dotnet run --project src/RoomBooking.Api
+dotnet run --project src/HexagonalArchitecture.Api
 ```
 
 ```bash
@@ -44,8 +44,8 @@ curl -X POST http://localhost:5000/bookings \
 dotnet test
 ```
 
-- `RoomBooking.Core.Tests` — domain rules and the use case, against fake adapters.
-- `RoomBooking.ArchitectureTests` — the Dependency Rule enforced by reflection, plus a test that fails the build if an outbound port's signature exposes `IQueryable` — a leaky port in disguise.
+- `HexagonalArchitecture.Core.Tests` — domain rules and the use case, against fake adapters.
+- `HexagonalArchitecture.ArchitectureTests` — the Dependency Rule enforced by reflection, plus a test that fails the build if an outbound port's signature exposes `IQueryable` — a leaky port in disguise.
 
 ## License
 

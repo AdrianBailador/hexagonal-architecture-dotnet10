@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HexagonalArchitecture.Core\HexagonalArchitecture.Core.csproj" />
+    <ProjectReference Include="..\HexagonalArchitecture.Adapters.Persistence\HexagonalArchitecture.Adapters.Persistence.csproj" />
+    <ProjectReference Include="..\HexagonalArchitecture.Adapters.Infrastructure\HexagonalArchitecture.Adapters.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
