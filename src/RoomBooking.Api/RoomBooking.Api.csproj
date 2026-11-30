@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.0" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RoomBooking.Core\RoomBooking.Core.csproj" />
+    <ProjectReference Include="..\RoomBooking.Adapters.Persistence\RoomBooking.Adapters.Persistence.csproj" />
+    <ProjectReference Include="..\RoomBooking.Adapters.Infrastructure\RoomBooking.Adapters.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
